@@ -1,116 +1,256 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>Subtitle Generator | QuickUtils</title>
-    <script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Subtitle Generator",
-    "url": "https://subtitlegenerator.quickutils.top/",
-    "description": "Real-time speech-to-text subtitle creation using browser",
-    "applicationCategory": "BrowserApplication",
-    "operatingSystem": "All",
-    "offers": {
-        "@type": "Offer",
-        "price": "0.00",
-        "priceCurrency": "USD"
-    }
-}
-</script>
-    <link rel="canonical" href="https://subtitlegenerator.quickutils.top/">
-    <meta name="keywords" content="QuickUtils, subtitle, generator, code, design, productivity, online tools">
-    <meta name="robots" content="index, follow">
-    
-    <meta property="og:title" content="Subtitle Generator | QuickUtils">
-    <meta property="og:description" content="Real-time speech-to-text subtitle creation using browser's Web Speech API. Export as .SRT files.">
-    <meta property="og:url" content="https://quickutils.top/subtitle-generator/">
-    <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="description" content="Real-time speech-to-text subtitle creation using browser's Web Speech API. Export as .SRT files.">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎤</text></svg>">
-    <link rel="stylesheet" href="quickutils-core.css">
-    <link rel="stylesheet" href="style.css">
-    <meta name="theme-color" content="#ffffff">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>AI Subtitle Generator — Waveform Studio | QuickUtils</title>
+  <meta name="description" content="Client-side AI Subtitle Generator with live waveform timeline, draggable cue handles, offline Whisper transcription, CPS/CPL validator, and SRT/VTT/ASS export.">
+  <meta name="keywords" content="subtitle generator, srt editor, vtt editor, whisper browser, waveform timeline, quickutils">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://subtitlegenerator.quickutils.top/">
+  <meta property="og:title" content="AI Subtitle Generator — Waveform Studio | QuickUtils">
+  <meta property="og:description" content="Edit subtitles on an interactive waveform timeline with offline Whisper AI transcription and CPS/CPL validation.">
+  <meta property="og:url" content="https://subtitlegenerator.quickutils.top/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b0d14">
   <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"AI Subtitle Generator","url":"https://subtitlegenerator.quickutils.top/","description":"Client-side AI Subtitle Generator with waveform timeline, Whisper Web Worker transcription, and multi-format export.","applicationCategory":"MultimediaApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0.00","priceCurrency":"USD"}}
+  </script>
 </head>
-<body class="grid-bg">
-    <nav class="navbar glass-nav"><div class="container nav-inner">
-        <a href="https://quickutils.top" class="brand holo-text">🎤 Subtitle Generator</a>
+<body>
+  <svg class="sr-only" aria-hidden="true">
+    <defs>
+      <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3Z"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></symbol>
+      <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol>
+      <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="app-shell">
+    <nav class="navbar">
+      <div class="nav-inner">
+        <a href="https://quickutils.top" class="brand">
+          <span class="brand-badge"><svg class="icon"><use href="#i-mic"/></svg></span>
+          <span>Subtitle Generator</span>
+        </a>
         <div class="nav-links">
-            <a href="https://ko-fi.com/dayatin" target="_blank" class="kofi-link">☕ Support</a>
-            <button id="themeBtn" class="theme-btn">🌙</button>
+          <div class="switcher-wrap">
+            <button class="nav-btn" id="switcherBtn" type="button">
+              <svg class="icon icon-sm"><use href="#i-grid"/></svg>
+              Apps
+            </button>
+            <div class="switcher-menu" id="switcherMenu">
+              <a href="https://quickutils.top">QuickUtils Hub <small>All</small></a>
+              <a href="https://quiz.quickutils.top">Quiz Master <small>Trivia</small></a>
+              <a href="https://elements.quickutils.top">Periodic Table <small>Chem</small></a>
+              <a href="https://quantumsandbox.quickutils.top">Quantum Sandbox <small>3D</small></a>
+              <a href="https://chessmaster.quickutils.top">ChessOS <small>AI</small></a>
+              <a href="https://image-converter.quickutils.top">Image Converter <small>Media</small></a>
+            </div>
+          </div>
+          <button class="nav-btn" id="helpBtn" type="button" title="Guide & Shortcuts">
+            <svg class="icon icon-sm"><use href="#i-help"/></svg>
+          </button>
+          <a href="https://ko-fi.com/dayatin" target="_blank" rel="noopener" class="nav-link support">
+            <svg class="icon icon-sm"><use href="#i-heart"/></svg>
+            Support
+          </a>
         </div>
-    </div></nav>
-    <main class="container py-4">
-        <div class="hero-section text-center mb-4"><h1 class="gradient-text">AI Subtitle Generator</h1><p class="text-muted">Speak and get subtitles instantly — multi-format export with inline editing</p></div>
-    <div class="glass-card p-4 text-center">
-        <button id="recordBtn" class="btn btn-primary" style="font-size:1.5rem;padding:15px 40px;border-radius:50px;transition:all 0.3s;">🎙️ Start Recording</button>
-        <div id="interimText" style="margin-top:0.75rem;color:#a78bfa;font-style:italic;min-height:1.5em;opacity:0;transition:opacity 0.3s;"></div>
-        <div style="display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;margin-top:1rem;">
-            <select id="langRec" class="form-control" style="max-width:180px;padding:8px;background:rgba(0,0,0,0.2);color:inherit;border:1px solid rgba(255,255,255,0.15);border-radius:8px;">
-                <option value="en-US">🇺🇸 English (US)</option><option value="en-GB">🇬🇧 English (UK)</option>
-                <option value="es-ES">🇪🇸 Spanish</option><option value="fr-FR">🇫🇷 French</option>
-                <option value="de-DE">🇩🇪 German</option><option value="it-IT">🇮🇹 Italian</option>
-                <option value="pt-BR">🇧🇷 Portuguese</option><option value="ja-JP">🇯🇵 Japanese</option>
-                <option value="ko-KR">🇰🇷 Korean</option><option value="zh-CN">🇨🇳 Chinese</option>
-                <option value="hi-IN">🇮🇳 Hindi</option><option value="ar-SA">🇸🇦 Arabic</option>
-                <option value="ru-RU">🇷🇺 Russian</option><option value="nl-NL">🇳🇱 Dutch</option>
-            </select>
-            <button class="btn btn-secondary" id="importBtn" title="Import .SRT file">📂 Import</button>
-            <label class="btn btn-secondary" style="cursor:pointer;margin:0;" title="Load video for sync">🎬 Video <input type="file" id="videoUpload" accept="video/*" style="display:none;"></label>
-            <label class="btn btn-primary" style="cursor:pointer;margin:0;" title="Upload Audio File for Transcription" id="audioUploadLbl">🎵 Generate from Audio <input type="file" id="audioUpload" accept="audio/*" style="display:none;"></label>
-            <button class="btn btn-secondary" id="clearBtn">🗑️ Clear</button>
+      </div>
+    </nav>
+
+    <main class="container">
+      <header class="hero">
+        <h1>AI Subtitle Generator</h1>
+        <p>Live mic transcription, offline Whisper AI worker, interactive waveform timeline &amp; CPS/CPL validator — 100% browser-based</p>
+      </header>
+
+      <!-- Capture & Export Controls -->
+      <section class="card" style="text-align:center;">
+        <button id="recordBtn" class="btn btn-primary btn-record" type="button">
+          <svg class="icon"><use href="#i-mic"/></svg>
+          <span id="recordBtnLabel">Start Recording</span>
+        </button>
+        <div id="interimText" class="interim-box"></div>
+
+        <div class="controls-row" style="margin-top:12px;">
+          <select id="langRec" class="select" aria-label="Speech recognition language">
+            <option value="en-US">English (US)</option>
+            <option value="en-GB">English (UK)</option>
+            <option value="es-ES">Spanish</option>
+            <option value="fr-FR">French</option>
+            <option value="de-DE">German</option>
+            <option value="it-IT">Italian</option>
+            <option value="pt-BR">Portuguese</option>
+            <option value="ja-JP">Japanese</option>
+            <option value="ko-KR">Korean</option>
+            <option value="zh-CN">Chinese</option>
+            <option value="hi-IN">Hindi</option>
+          </select>
+
+          <label class="btn" style="cursor:pointer;">
+            <svg class="icon icon-sm"><use href="#i-upload"/></svg>
+            Import Media / SRT / VTT
+            <input type="file" id="mediaUpload" accept=".mp4,.webm,.mp3,.wav,.m4a,.ogg,.srt,.vtt,video/*,audio/*" hidden>
+          </label>
+
+          <button class="btn btn-primary" id="whisperBtn" type="button" title="Run offline Whisper tiny.en in a Web Worker">
+            <svg class="icon icon-sm"><use href="#i-sparkles"/></svg>
+            Generate from Audio
+          </button>
+
+          <button class="btn" id="loadSampleBtn" type="button">
+            <svg class="icon icon-sm"><use href="#i-play"/></svg>
+            Load Sample
+          </button>
+
+          <button class="btn btn-danger" id="clearBtn" type="button">
+            <svg class="icon icon-sm"><use href="#i-trash"/></svg>
+            Clear
+          </button>
         </div>
-        <div style="display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;margin-top:0.75rem;">
-            <span style="font-size:0.75rem;color:var(--text-muted);align-self:center;">Export as:</span>
-            <button class="btn btn-primary btn-sm" id="exportBtn">⬇️ .SRT</button>
-            <button class="btn btn-secondary btn-sm" id="exportVTTBtn">📝 .VTT</button>
-            <button class="btn btn-secondary btn-sm" id="exportASSBtn">🎭 .ASS</button>
-            <button class="btn btn-secondary btn-sm" id="exportJSONBtn">{ } JSON</button>
-            <button class="btn btn-secondary btn-sm" id="exportTXTBtn">📄 .TXT</button>
+
+        <div class="whisper-progress" id="whisperProgress">
+          <div class="controls-row between" style="font-size:0.78rem;">
+            <span id="whisperStatus">Preparing offline Whisper model (Xenova/whisper-tiny.en)...</span>
+            <span id="whisperPct" class="mono">0%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="whisperFill"></div></div>
         </div>
-    </div>
-    <div id="subStats" style="text-align:center;padding:0.5rem;font-size:0.8rem;color:var(--text-muted);display:flex;gap:0.75rem;justify-content:center;margin-top:0.5rem;"></div>
-    <div id="videoContainer" class="mt-3"></div>
-    <div class="glass-card p-4 mt-3" id="transcriptLog" style="min-height:200px;max-height:500px;overflow-y:auto;font-family:'Fira Code',monospace;font-size:0.85rem;background:rgba(0,0,0,0.3);border-radius:12px;"></div>
-    <div style="text-align:center;margin-top:0.5rem;font-size:0.7rem;color:var(--text-muted);">⌨️ Ctrl+R to record · Ctrl+S to save · Click subtitle to jump video · ✏️ Edit · ✂️ Split · 🔗 Merge</div>
+
+        <div class="export-row">
+          <span>Export as:</span>
+          <button class="btn btn-primary btn-sm" id="exportSRTBtn" type="button"><svg class="icon icon-sm"><use href="#i-download"/></svg>.SRT</button>
+          <button class="btn btn-sm" id="exportVTTBtn" type="button">.VTT</button>
+          <button class="btn btn-sm" id="exportASSBtn" type="button">.ASS</button>
+          <button class="btn btn-sm" id="exportJSONBtn" type="button">{ } JSON</button>
+          <button class="btn btn-sm" id="exportTXTBtn" type="button">.TXT</button>
+        </div>
+      </section>
+
+      <!-- Drag-and-Drop Media Stage & Waveform Timeline -->
+      <section class="card">
+        <div id="dropZone" class="drop-zone">
+          <svg class="icon icon-lg" style="color:#a78bfa;margin:0 auto;"><use href="#i-upload"/></svg>
+          <h3>Drop Video, Audio, .SRT or .VTT here</h3>
+          <p>Supports MP4, WebM, MP3, WAV, SRT &amp; VTT — processed locally with zero server uploads</p>
+          <div class="controls-row">
+            <button class="btn btn-primary btn-sm" id="dropBrowseBtn" type="button">Choose File</button>
+            <button class="btn btn-sm" id="dropSampleBtn" type="button">Load Sample Project</button>
+          </div>
+        </div>
+
+        <div id="mediaStage" class="media-stage">
+          <div class="player-wrap" id="playerWrap">
+            <div class="caption-overlay" id="captionOverlay"></div>
+          </div>
+
+          <div class="timeline-header">
+            <div class="controls-row" style="justify-content:flex-start;">
+              <span class="mono" id="timecodeReadout">00:00.000 / 00:00.000</span>
+              <span class="badge" id="mediaNameBadge">No media</span>
+            </div>
+            <div class="controls-row">
+              <label for="zoomRange" style="font-size:0.75rem;">Zoom</label>
+              <input id="zoomRange" type="range" min="1" max="8" step="0.5" value="1" style="width:110px;accent-color:var(--accent);">
+              <span id="zoomLabel" class="mono" style="width:36px;">1.0x</span>
+              <button class="btn btn-sm" id="addCueBtn" type="button"><svg class="icon icon-sm"><use href="#i-plus"/></svg>Cue</button>
+            </div>
+          </div>
+
+          <div class="timeline-scroll" id="timelineScroll">
+            <div class="timeline-inner" id="timelineInner">
+              <canvas id="waveformCanvas"></canvas>
+              <div class="cue-track" id="cueTrack"></div>
+              <div class="playhead" id="playhead" style="left:0px;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pro Utilities -->
+      <section class="card">
+        <div class="utils-grid">
+          <div class="util-box">
+            <label for="shiftInput">Global Time Shift (ms)</label>
+            <div class="util-inline">
+              <input id="shiftInput" class="input mono" type="number" step="100" value="500" placeholder="e.g. -500 or 1000">
+              <button class="btn btn-sm" id="applyShiftBtn" type="button">Shift All</button>
+            </div>
+          </div>
+          <div class="util-box">
+            <label for="findInput">Find &amp; Replace (Regex OK)</label>
+            <div class="util-inline">
+              <input id="findInput" class="input" type="text" placeholder="Find...">
+              <input id="replaceInput" class="input" type="text" placeholder="Replace...">
+              <button class="btn btn-sm" id="replaceAllBtn" type="button">Replace</button>
+            </div>
+          </div>
+          <div class="util-box">
+            <label>Playhead &amp; Cue Tools</label>
+            <div class="util-inline">
+              <button class="btn btn-sm" id="splitActiveBtn" type="button"><svg class="icon icon-sm"><use href="#i-scissors"/></svg>Split at Playhead</button>
+              <button class="btn btn-sm" id="addAtPlayheadBtn" type="button"><svg class="icon icon-sm"><use href="#i-plus"/></svg>Add at Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-bar" id="subStats"></div>
+        <div class="cue-list" id="cueList"></div>
+      </section>
     </main>
-    <footer class="footer"><div class="container copyright text-center py-4">© 2026 QuickUtils. All rights reserved.</div></footer>
-    <script src="quickutils-core.js"></script>
 
+    <footer class="footer">
+      <div>© 2026 QuickUtils. All rights reserved. 100% client-side processing.</div>
+      <div style="margin-top:6px;">
+        <a href="https://quickutils.top/">Home</a>
+        <a href="https://quickutils.top/about.html">About</a>
+        <a href="https://quickutils.top/contact.html">Contact</a>
+        <a href="https://quickutils.top/privacy.html">Privacy</a>
+        <a href="https://quickutils.top/terms.html">Terms</a>
+      </div>
+    </footer>
+  </div>
 
-  <!-- Tailored Guide & FAQ (QuickUtils Quality Standard) -->
-  <section class="qu-guide-section" id="quGuideSection" style="max-width:960px;margin:3rem auto 1.5rem;padding:2rem;border-radius:16px;background:var(--bg-surface,rgba(22,22,29,0.78));border:1px solid var(--border,rgba(255,255,255,0.1));line-height:1.75;color:var(--text-secondary,#a0a0b8);">
-    <h2 style="font-size:1.35rem;margin-bottom:0.75rem;color:var(--text,#e8e8ef);">About Subtitle Generator — Creative Studio Workflow & Export Tips</h2>
-    <p style="margin-bottom:1.1rem;">Real-time speech-to-text subtitle creation using browser Built as part of the open-source QuickUtils ecosystem, Subtitle Generator delivers fast, distraction-free functionality directly inside your web browser with zero installations, zero mandatory accounts, and transparent client-side execution.</p>
-    <h3 style="font-size:1.05rem;margin-bottom:0.55rem;color:var(--text,#e8e8ef);">Best Practices &amp; Usage Tips</h3>
-    <ul style="padding-left:1.35rem;margin-bottom:1.25rem;">
-      <li style="margin-bottom:0.45rem;">Start with high-contrast structure or clear layout proportions before fine-tuning colors, typography, or audio layers.</li>
-      <li style="margin-bottom:0.45rem;">Export lossless formats (PNG or SVG for graphics, WebM/WAV for media) whenever you plan to edit assets further in downstream tools.</li>
-      <li style="margin-bottom:0.45rem;">All rendering, canvas compositing, and media processing execute locally in your browser — no watermarks and no file upload wait times.</li>
-      <li style="margin-bottom:0.45rem;">Use desktop fullscreen mode for maximum canvas workspace when designing detailed illustrations, diagrams, or audio sequences.</li>
-    </ul>
-    <h3 style="font-size:1.05rem;margin-bottom:0.65rem;color:var(--text,#e8e8ef);">Frequently Asked Questions</h3>
-    <details style="margin-bottom:0.65rem;padding:0.75rem 1rem;border:1px solid var(--border,rgba(255,255,255,0.08));border-radius:10px;">
-      <summary style="cursor:pointer;font-weight:600;color:var(--text,#e8e8ef);">Are exported images, vectors, or media files watermarked?</summary>
-      <p style="margin-top:0.45rem;">No. Every export is completely clean, free of watermarks, and generated locally on your device for personal or commercial creative workflows.</p>
-    </details>
-    <details style="margin-bottom:0.65rem;padding:0.75rem 1rem;border:1px solid var(--border,rgba(255,255,255,0.08));border-radius:10px;">
-      <summary style="cursor:pointer;font-weight:600;color:var(--text,#e8e8ef);">Does Subtitle Generator work on mobile and desktop browsers?</summary>
-      <p style="margin-top:0.45rem;">Yes. The interface uses responsive CSS layouts and standard web APIs so you can use it smoothly across desktop, tablet, and mobile browsers.</p>
-    </details>
-    <div style="margin-top:1.25rem;padding-top:0.9rem;border-top:1px solid var(--border,rgba(255,255,255,0.08));display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;font-size:0.85rem;">
-      <a href="https://quickutils.top/" style="color:var(--accent,#818cf8);text-decoration:none;">QuickUtils Home</a>
-      <a href="https://quickutils.top/about.html" style="color:var(--accent,#818cf8);text-decoration:none;">About</a>
-      <a href="https://quickutils.top/contact.html" style="color:var(--accent,#818cf8);text-decoration:none;">Contact</a>
-      <a href="https://quickutils.top/privacy.html" style="color:var(--accent,#818cf8);text-decoration:none;">Privacy Policy</a>
-      <a href="https://quickutils.top/terms.html" style="color:var(--accent,#818cf8);text-decoration:none;">Terms of Use</a>
+  <!-- Help Modal -->
+  <div class="modal-backdrop" id="helpModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Subtitle Generator Guide &amp; Shortcuts</h2>
+        <button class="btn btn-sm" id="closeHelpBtn" type="button"><svg class="icon icon-sm"><use href="#i-close"/></svg></button>
+      </div>
+      <p>Edit captions directly on a zoomable audio waveform, run offline Whisper AI transcription in a Web Worker, and validate reading speed (CPS) and line length (CPL) before export.</p>
+      <h3>Keyboard Shortcuts</h3>
+      <ul>
+        <li><strong>Ctrl + R</strong>: Start / Stop live microphone recording.</li>
+        <li><strong>Ctrl + S</strong>: Export current subtitles as <code>.SRT</code>.</li>
+        <li><strong>Space</strong> (when not editing text): Play / Pause loaded media.</li>
+      </ul>
+      <h3>Quality Standards (CPS / CPL)</h3>
+      <ul>
+        <li><strong>CPS (Chars/Sec):</strong> Green &le; 17, Amber 17–20, Red &gt; 20.</li>
+        <li><strong>CPL (Chars/Line):</strong> Green &le; 37, Amber 38–42, Red &gt; 42.</li>
+      </ul>
     </div>
-  </section>
+  </div>
 
+  <div class="qu-toast" id="quToast" role="status" aria-live="polite"></div>
+  <script src="script.js?v=2"></script>
 </body>
 </html>
-<!-- redeploy retry -->
